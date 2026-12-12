@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -16,6 +17,7 @@ namespace Translator
         private bool closingRequested;
         private double signatureAngle;
         private TranslationResult current;
+        private readonly TranslationHistory history = new TranslationHistory();
 
         public Form1() : this(new CeviriServisi()) { }
         public Form1(ITranslationService service)
@@ -46,6 +48,20 @@ namespace Translator
                 try { if (!string.IsNullOrEmpty(txtSonuc.Text)) { Clipboard.SetText(txtSonuc.Text); SetStatus("Çeviri panoya kopyalandı.", Color.ForestGreen); } }
                 catch (ExternalException) { SetStatus("Panoya erişilemedi. Tekrar deneyin.", Color.Firebrick); }
             };
+            btnKaydet.Click += delegate { SaveHistory(); };
+            lvGecmis.DoubleClick += delegate
+            {
+                if (pending != null || lvGecmis.SelectedItems.Count != 1) return;
+                var result = lvGecmis.SelectedItems[0].Tag as TranslationResult;
+                if (result == null) return;
+                cmbKaynak.SelectedItem = result.Request.Source;
+                cmbHedef.SelectedItem = result.Request.Target;
+                txtKaynak.Text = result.Request.Text;
+                current = result;
+                txtSonuc.Text = result.Text;
+                SetStatus("Geçmiş kaydı gösteriliyor · Yeni API isteği gönderilmedi.", Color.ForestGreen);
+                UpdateControls();
+            };
             tmrImza.Tick += SignatureTick;
             Load += delegate { tmrImza.Start(); txtKaynak.Focus(); };
             FormClosing += delegate(object sender, FormClosingEventArgs e)
@@ -74,6 +90,8 @@ namespace Translator
                 if (closingRequested) return;
                 current = result;
                 txtSonuc.Text = result.Text;
+                history.Add(result);
+                RefreshHistory();
                 SetStatus("Çeviri tamamlandı · " + result.CreatedAt.ToString("HH:mm:ss"), Color.ForestGreen);
             }
             catch (OperationCanceledException) { if (!closingRequested) SetStatus("Çeviri iptal edildi.", Color.SlateGray); }
@@ -108,6 +126,8 @@ namespace Translator
             txtKaynak.ReadOnly = busy;
             btnIptal.Enabled = busy;
             btnKopyala.Enabled = !busy && current != null;
+            btnKaydet.Enabled = !busy && history.Snapshot.Count > 0;
+            lvGecmis.Enabled = !busy;
             progress.Visible = busy;
             foreach (Button button in new[] { btnDegistir, btnCevir, btnIptal, btnKopyala, btnTemizle, btnKaydet })
             {
@@ -131,5 +151,27 @@ namespace Translator
             lblGitHub.ForeColor = lblImza.ForeColor = color;
         }
         private static int Channel(double angle) { return (int)Math.Round(95 + 55 * Math.Sin(angle)); }
+
+        private void RefreshHistory()
+        {
+            lvGecmis.BeginUpdate();
+            lvGecmis.Items.Clear();
+            foreach (TranslationResult item in history.Snapshot)
+                lvGecmis.Items.Add(new ListViewItem(new[] { item.CreatedAt.ToString("HH:mm:ss"),
+                    item.Request.Source.Name + " → " + item.Request.Target.Name,
+                    item.Request.Text.Replace("\r", " ").Replace("\n", " "), item.Text.Replace("\r", " ").Replace("\n", " ") }) { Tag = item });
+            lvGecmis.EndUpdate();
+            lblGecmis.Text = "Bu oturumun geçmişi · " + history.Snapshot.Count + " kayıt · Açmak için çift tıkla";
+        }
+        private void SaveHistory()
+        {
+            using (var dialog = new SaveFileDialog { Title = "Çeviri geçmişini kaydet", Filter = "Metin dosyası (*.txt)|*.txt", DefaultExt = "txt", AddExtension = true, FileName = "ceviri-gecmisi.txt" })
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                try { history.Save(dialog.FileName); SetStatus("Çeviri geçmişi TXT dosyasına kaydedildi.", Color.ForestGreen); }
+                catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException || error is NotSupportedException)
+                { SetStatus("Geçmiş kaydedilemedi. Başka bir konum seçip tekrar deneyin.", Color.Firebrick); }
+            }
+        }
     }
 }
