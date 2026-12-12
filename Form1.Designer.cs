@@ -147,7 +147,7 @@ namespace Translator
             this.btnTemizle.Size = new System.Drawing.Size(164, 37);
             this.btnTemizle.TabIndex = 10;
             this.btnKaydet.Name = "btnKaydet";
-            this.btnKaydet.Text = "Geçmişi &Kaydet";
+            this.btnKaydet.Text = "&Geçmişi Kaydet";
             this.btnKaydet.Location = new System.Drawing.Point(738, 307);
             this.btnKaydet.Size = new System.Drawing.Size(164, 37);
             this.btnKaydet.TabIndex = 11;
