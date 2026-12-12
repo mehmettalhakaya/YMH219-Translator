@@ -21,6 +21,7 @@ namespace Translator
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.components = new System.ComponentModel.Container();
             this.lblBaslik = new System.Windows.Forms.Label();
             this.lblAciklama = new System.Windows.Forms.Label();
@@ -213,6 +214,7 @@ namespace Translator
             this.MaximizeBox = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "MTK Translator";
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
             this.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblBaslik, this.lblAciklama, this.pnlCeviri, this.lblGitHub, this.lblImza });
             this.pnlCeviri.ResumeLayout(false);
