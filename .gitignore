@@ -1,0 +1,11 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.user
+*.suo
+*.tmp
+*.log
+settings.local.json
+secrets.json
+.env
