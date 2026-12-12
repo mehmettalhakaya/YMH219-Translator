@@ -118,5 +118,3 @@ msbuild Checks\Checks.csproj /restore /p:Configuration=Release /p:RestoreLockedM
 - İstek zaman aşımı **25 saniye**; servis cevabı en fazla **128 KiB** ve JSON derinliği 16 olacak şekilde sınırlandırılır.
 - Geçmiş oturumluk tutulur; TXT dışa aktarma vardır, geçmişi dosyadan içe aktarma ve sesli okuma yoktur.
 - Çevrimdışı hata kontrollü taşıyıcıyla sınanmıştır. Farklı bir fiziksel bilgisayarda çalıştırma ayrıca denenmelidir.
-
-Geliştirme aşamaları [commit geçmişinde](https://github.com/mehmettalhakaya/YMH219-Translator/commits/main/) ayrı ayrı tutulur; her aşama tamamlandığında push edilir. Classroom teslimi için [GitHub profil bağlantısı](https://github.com/mehmettalhakaya) kullanılabilir.
