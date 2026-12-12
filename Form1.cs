@@ -1,17 +1,17 @@
 using System.Drawing;
 using System.Windows.Forms;
+using Translator.Core;
 
 namespace Translator
 {
-    public class Form1 : Form
+    public partial class Form1 : Form
     {
         public Form1()
         {
-            Text = "MTK Translator";
-            ClientSize = new Size(960, 730);
-            StartPosition = FormStartPosition.CenterScreen;
-            BackColor = Color.WhiteSmoke;
-            Controls.Add(new Label { Text = "MTK - Translator", AutoSize = true, Location = new Point(24, 20), ForeColor = Color.MidnightBlue, Font = new Font("Segoe UI", 18, FontStyle.Bold) });
+            InitializeComponent();
+            foreach (Language language in Language.All) { cmbKaynak.Items.Add(language); cmbHedef.Items.Add(language); }
+            cmbKaynak.SelectedIndex = 1;
+            cmbHedef.SelectedIndex = 0;
         }
     }
 }

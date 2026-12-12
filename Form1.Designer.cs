@@ -1,0 +1,223 @@
+namespace Translator
+{
+    partial class Form1
+    {
+        private System.ComponentModel.IContainer components;
+        private System.Windows.Forms.Label lblBaslik, lblAciklama, lblKaynak, lblHedef, lblBayt, lblServis, lblDurum, lblGizlilik, lblGecmis, lblGitHub, lblImza;
+        private System.Windows.Forms.Panel pnlCeviri;
+        private System.Windows.Forms.ComboBox cmbKaynak, cmbHedef;
+        private System.Windows.Forms.TextBox txtKaynak, txtSonuc;
+        private System.Windows.Forms.Button btnDegistir, btnCevir, btnIptal, btnKopyala, btnTemizle, btnKaydet;
+        private System.Windows.Forms.ListView lvGecmis;
+        private System.Windows.Forms.ColumnHeader colZaman, colDiller, colKaynak, colSonuc;
+        private System.Windows.Forms.ProgressBar progress;
+        private System.Windows.Forms.Timer tmrImza;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing) components?.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            this.lblBaslik = new System.Windows.Forms.Label();
+            this.lblAciklama = new System.Windows.Forms.Label();
+            this.pnlCeviri = new System.Windows.Forms.Panel();
+            this.lblKaynak = new System.Windows.Forms.Label();
+            this.lblHedef = new System.Windows.Forms.Label();
+            this.cmbKaynak = new System.Windows.Forms.ComboBox();
+            this.cmbHedef = new System.Windows.Forms.ComboBox();
+            this.btnDegistir = new System.Windows.Forms.Button();
+            this.txtKaynak = new System.Windows.Forms.TextBox();
+            this.txtSonuc = new System.Windows.Forms.TextBox();
+            this.lblBayt = new System.Windows.Forms.Label();
+            this.lblServis = new System.Windows.Forms.Label();
+            this.btnCevir = new System.Windows.Forms.Button();
+            this.btnIptal = new System.Windows.Forms.Button();
+            this.btnKopyala = new System.Windows.Forms.Button();
+            this.btnTemizle = new System.Windows.Forms.Button();
+            this.btnKaydet = new System.Windows.Forms.Button();
+            this.lblDurum = new System.Windows.Forms.Label();
+            this.progress = new System.Windows.Forms.ProgressBar();
+            this.lblGizlilik = new System.Windows.Forms.Label();
+            this.lblGecmis = new System.Windows.Forms.Label();
+            this.lvGecmis = new System.Windows.Forms.ListView();
+            this.colZaman = new System.Windows.Forms.ColumnHeader();
+            this.colDiller = new System.Windows.Forms.ColumnHeader();
+            this.colKaynak = new System.Windows.Forms.ColumnHeader();
+            this.colSonuc = new System.Windows.Forms.ColumnHeader();
+            this.lblGitHub = new System.Windows.Forms.Label();
+            this.lblImza = new System.Windows.Forms.Label();
+            this.tmrImza = new System.Windows.Forms.Timer(this.components);
+            this.pnlCeviri.SuspendLayout();
+            this.SuspendLayout();
+            // Header
+            this.lblBaslik.Text = "MTK - Translator";
+            this.lblBaslik.Name = "lblBaslik";
+            this.lblBaslik.Location = new System.Drawing.Point(24, 16);
+            this.lblBaslik.Size = new System.Drawing.Size(890, 34);
+            this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
+            this.lblBaslik.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblAciklama.Text = "Kelimeleri ve kısa metinleri seçtiğin dile çevir.";
+            this.lblAciklama.Location = new System.Drawing.Point(25, 53);
+            this.lblAciklama.Size = new System.Drawing.Size(890, 23);
+            this.lblAciklama.ForeColor = System.Drawing.Color.SlateGray;
+            // Translation panel
+            this.pnlCeviri.Name = "pnlCeviri";
+            this.pnlCeviri.Location = new System.Drawing.Point(20, 84);
+            this.pnlCeviri.Size = new System.Drawing.Size(920, 600);
+            this.pnlCeviri.BackColor = System.Drawing.Color.LightCyan;
+            this.pnlCeviri.TabIndex = 0;
+            this.lblKaynak.Text = "&Kaynak dil";
+            this.lblKaynak.Location = new System.Drawing.Point(18, 12);
+            this.lblKaynak.Size = new System.Drawing.Size(240, 24);
+            this.lblKaynak.TabIndex = 0;
+            this.cmbKaynak.Name = "cmbKaynak";
+            this.cmbKaynak.AccessibleName = "Kaynak dil";
+            this.cmbKaynak.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbKaynak.Location = new System.Drawing.Point(18, 38);
+            this.cmbKaynak.Size = new System.Drawing.Size(366, 26);
+            this.cmbKaynak.TabIndex = 1;
+            this.btnDegistir.Name = "btnDegistir";
+            this.btnDegistir.Text = "&Değiştir";
+            this.btnDegistir.Location = new System.Drawing.Point(401, 35);
+            this.btnDegistir.Size = new System.Drawing.Size(118, 34);
+            this.btnDegistir.TabIndex = 2;
+            this.lblHedef.Text = "&Hedef dil";
+            this.lblHedef.Location = new System.Drawing.Point(536, 12);
+            this.lblHedef.Size = new System.Drawing.Size(240, 24);
+            this.lblHedef.TabIndex = 3;
+            this.cmbHedef.Name = "cmbHedef";
+            this.cmbHedef.AccessibleName = "Hedef dil";
+            this.cmbHedef.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbHedef.Location = new System.Drawing.Point(536, 38);
+            this.cmbHedef.Size = new System.Drawing.Size(366, 26);
+            this.cmbHedef.TabIndex = 4;
+            this.txtKaynak.Name = "txtKaynak";
+            this.txtKaynak.AccessibleName = "Çevrilecek metin";
+            this.txtKaynak.Location = new System.Drawing.Point(18, 86);
+            this.txtKaynak.Size = new System.Drawing.Size(432, 182);
+            this.txtKaynak.Multiline = true;
+            this.txtKaynak.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtKaynak.MaxLength = 2000;
+            this.txtKaynak.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.txtKaynak.TabIndex = 5;
+            this.txtSonuc.Name = "txtSonuc";
+            this.txtSonuc.AccessibleName = "Çeviri sonucu";
+            this.txtSonuc.Location = new System.Drawing.Point(470, 86);
+            this.txtSonuc.Size = new System.Drawing.Size(432, 182);
+            this.txtSonuc.Multiline = true;
+            this.txtSonuc.ReadOnly = true;
+            this.txtSonuc.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtSonuc.BackColor = System.Drawing.Color.White;
+            this.txtSonuc.Font = new System.Drawing.Font("Segoe UI", 12F);
+            this.txtSonuc.TabIndex = 6;
+            this.lblBayt.Name = "lblBayt";
+            this.lblBayt.Text = "0 / 500 UTF-8 bayt";
+            this.lblBayt.Location = new System.Drawing.Point(18, 274);
+            this.lblBayt.Size = new System.Drawing.Size(432, 24);
+            this.lblBayt.ForeColor = System.Drawing.Color.SlateGray;
+            this.lblServis.Text = "MyMemory · Anahtarsız API";
+            this.lblServis.Location = new System.Drawing.Point(470, 274);
+            this.lblServis.Size = new System.Drawing.Size(432, 24);
+            this.lblServis.ForeColor = System.Drawing.Color.SlateGray;
+            this.btnCevir.Name = "btnCevir";
+            this.btnCevir.Text = "&Çevir";
+            this.btnCevir.Location = new System.Drawing.Point(18, 307);
+            this.btnCevir.Size = new System.Drawing.Size(164, 37);
+            this.btnCevir.TabIndex = 7;
+            this.btnIptal.Name = "btnIptal";
+            this.btnIptal.Text = "İ&ptal";
+            this.btnIptal.Location = new System.Drawing.Point(198, 307);
+            this.btnIptal.Size = new System.Drawing.Size(164, 37);
+            this.btnIptal.TabIndex = 8;
+            this.btnIptal.Enabled = false;
+            this.btnKopyala.Name = "btnKopyala";
+            this.btnKopyala.Text = "Sonucu K&opyala";
+            this.btnKopyala.Location = new System.Drawing.Point(378, 307);
+            this.btnKopyala.Size = new System.Drawing.Size(164, 37);
+            this.btnKopyala.TabIndex = 9;
+            this.btnKopyala.Enabled = false;
+            this.btnTemizle.Name = "btnTemizle";
+            this.btnTemizle.Text = "Temiz&le";
+            this.btnTemizle.Location = new System.Drawing.Point(558, 307);
+            this.btnTemizle.Size = new System.Drawing.Size(164, 37);
+            this.btnTemizle.TabIndex = 10;
+            this.btnKaydet.Name = "btnKaydet";
+            this.btnKaydet.Text = "Geçmişi &Kaydet";
+            this.btnKaydet.Location = new System.Drawing.Point(738, 307);
+            this.btnKaydet.Size = new System.Drawing.Size(164, 37);
+            this.btnKaydet.TabIndex = 11;
+            this.btnKaydet.Enabled = false;
+            this.lblDurum.Name = "lblDurum";
+            this.lblDurum.Text = "Hazır · Metin yazıp Çevir düğmesine basın.";
+            this.lblDurum.Location = new System.Drawing.Point(18, 355);
+            this.lblDurum.Size = new System.Drawing.Size(884, 42);
+            this.lblDurum.ForeColor = System.Drawing.Color.ForestGreen;
+            this.lblDurum.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.progress.Location = new System.Drawing.Point(18, 398);
+            this.progress.Size = new System.Drawing.Size(884, 4);
+            this.progress.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
+            this.progress.Visible = false;
+            this.lblGizlilik.Text = "Çevir'e bastığında metin MyMemory'ye gönderilir. İnternet ve servis kotası gereklidir.";
+            this.lblGizlilik.Location = new System.Drawing.Point(18, 409);
+            this.lblGizlilik.Size = new System.Drawing.Size(884, 24);
+            this.lblGizlilik.ForeColor = System.Drawing.Color.SlateGray;
+            this.lblGecmis.Name = "lblGecmis";
+            this.lblGecmis.Text = "Bu oturumun geçmişi · 0 kayıt";
+            this.lblGecmis.Location = new System.Drawing.Point(18, 438);
+            this.lblGecmis.Size = new System.Drawing.Size(884, 24);
+            this.lvGecmis.Name = "lvGecmis";
+            this.lvGecmis.AccessibleName = "Çeviri geçmişi";
+            this.lvGecmis.Location = new System.Drawing.Point(18, 466);
+            this.lvGecmis.Size = new System.Drawing.Size(884, 114);
+            this.lvGecmis.View = System.Windows.Forms.View.Details;
+            this.lvGecmis.FullRowSelect = true;
+            this.lvGecmis.MultiSelect = false;
+            this.lvGecmis.HideSelection = false;
+            this.lvGecmis.TabIndex = 12;
+            this.colZaman.Text = "Saat"; this.colZaman.Width = 85;
+            this.colDiller.Text = "Diller"; this.colDiller.Width = 190;
+            this.colKaynak.Text = "Kaynak metin"; this.colKaynak.Width = 290;
+            this.colSonuc.Text = "Çeviri"; this.colSonuc.Width = 290;
+            this.lvGecmis.Columns.AddRange(new[] { this.colZaman, this.colDiller, this.colKaynak, this.colSonuc });
+            this.pnlCeviri.Controls.AddRange(new System.Windows.Forms.Control[] {
+                this.lblKaynak, this.cmbKaynak, this.btnDegistir, this.lblHedef, this.cmbHedef,
+                this.txtKaynak, this.txtSonuc, this.lblBayt, this.lblServis, this.btnCevir, this.btnIptal,
+                this.btnKopyala, this.btnTemizle, this.btnKaydet, this.lblDurum, this.progress,
+                this.lblGizlilik, this.lblGecmis, this.lvGecmis });
+            // Signature
+            this.lblGitHub.Text = "GitHub: mehmettalhakaya";
+            this.lblGitHub.Name = "lblGitHub";
+            this.lblGitHub.Location = new System.Drawing.Point(20, 702);
+            this.lblGitHub.Size = new System.Drawing.Size(920, 30);
+            this.lblGitHub.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
+            this.lblGitHub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblGitHub.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.lblImza.Text = "mtkaya.me";
+            this.lblImza.Name = "lblImza";
+            this.lblImza.Location = new System.Drawing.Point(20, 742);
+            this.lblImza.Size = new System.Drawing.Size(920, 30);
+            this.lblImza.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
+            this.lblImza.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblImza.ForeColor = System.Drawing.Color.MidnightBlue;
+            this.tmrImza.Interval = 50;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.ClientSize = new System.Drawing.Size(960, 790);
+            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "MTK Translator";
+            this.Name = "Form1";
+            this.Controls.AddRange(new System.Windows.Forms.Control[] { this.lblBaslik, this.lblAciklama, this.pnlCeviri, this.lblGitHub, this.lblImza });
+            this.pnlCeviri.ResumeLayout(false);
+            this.pnlCeviri.PerformLayout();
+            this.ResumeLayout(false);
+        }
+    }
+}
