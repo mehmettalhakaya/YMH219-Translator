@@ -1,6 +1,6 @@
 # Servis davranış kontrolleri
 
-24 kontrol geçti.
+28 kontrol geçti.
 
 - PASS: Boş metin reddediliyor
 - PASS: Aynı dil reddediliyor
@@ -26,5 +26,9 @@
 - PASS: Zaman aşımı kullanıcıya açıklanıyor
 - PASS: Kullanıcı iptali zaman aşımından ayrılıyor
 - PASS: Kapatılmış servis çağrısı reddediliyor
+- PASS: Geçmiş en son 50 kayıtla sınırlı
+- PASS: Geçmiş görüntüsü sonraki eklemelerden bağımsız
+- PASS: Boş geçmiş dosyaya yazılmıyor
+- PASS: UTF-8 geçmiş kaydı ve mevcut dosyayı yenileme
 
 Hata senaryoları kontrollü HttpMessageHandler ile internetten bağımsız üretilir. Canlı API denemesi `--live` ile ayrıca çalıştırılır. Sistem ağ ayarları değiştirilmez.

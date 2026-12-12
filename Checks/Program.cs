@@ -73,6 +73,28 @@ namespace Translator.Checks
                 var service = WaitingService(TimeSpan.FromSeconds(1)); service.Dispose();
                 await ThrowsAsync<ObjectDisposedException>(() => service.TranslateAsync(Request(), CancellationToken.None));
             });
+            Check("Geçmiş en son 50 kayıtla sınırlı", () =>
+            {
+                var history = new TranslationHistory();
+                for (int i = 0; i < 53; i++) history.Add(new TranslationResult(Request(), "sonuç " + i));
+                Assert(history.Snapshot.Count == 50 && history.Snapshot[0].Text == "sonuç 52" && history.Snapshot[49].Text == "sonuç 3");
+            });
+            Check("Geçmiş görüntüsü sonraki eklemelerden bağımsız", () =>
+            {
+                var history = new TranslationHistory();
+                history.Add(new TranslationResult(Request(), "ilk")); var snapshot = history.Snapshot;
+                history.Add(new TranslationResult(Request(), "ikinci")); Assert(snapshot.Count == 1 && snapshot[0].Text == "ilk");
+            });
+            Check("Boş geçmiş dosyaya yazılmıyor", () => Throws<InvalidOperationException>(() => new TranslationHistory().Save("unused.txt")));
+            Check("UTF-8 geçmiş kaydı ve mevcut dosyayı yenileme", () =>
+            {
+                string path = Path.Combine(Path.GetTempPath(), "Translator-history-" + Guid.NewGuid().ToString("N") + ".txt");
+                var history = new TranslationHistory();
+                history.Add(new TranslationResult(Request(), "Merhaba dünya")); history.Save(path);
+                Assert(File.ReadAllText(path, Encoding.UTF8).Contains("Merhaba dünya"));
+                history.Add(new TranslationResult(Request(), "İkinci sonuç")); history.Save(path);
+                Assert(File.ReadAllText(path, Encoding.UTF8).Contains("İkinci sonuç")); File.Delete(path);
+            });
             if (args.Contains("--live"))
             {
                 using (var live = new CeviriServisi())
@@ -82,11 +104,11 @@ namespace Translator.Checks
                     Console.WriteLine("CANLI API: " + translated.Text);
                 }
             }
-            string path = args.FirstOrDefault(x => x != "--live");
-            if (path != null)
+            string reportPath = args.FirstOrDefault(x => x != "--live");
+            if (reportPath != null)
             {
-                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
-                File.WriteAllText(path, "# Servis davranış kontrolleri\n\n" + Passed.Count + " kontrol geçti.\n\n" + string.Join("\n", Passed.Select(x => "- PASS: " + x)) +
+                Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(reportPath)));
+                File.WriteAllText(reportPath, "# Servis davranış kontrolleri\n\n" + Passed.Count + " kontrol geçti.\n\n" + string.Join("\n", Passed.Select(x => "- PASS: " + x)) +
                     "\n\nHata senaryoları kontrollü HttpMessageHandler ile internetten bağımsız üretilir. Canlı API denemesi `--live` ile ayrıca çalıştırılır. Sistem ağ ayarları değiştirilmez.\n", new UTF8Encoding(false));
             }
             Console.WriteLine(Passed.Count + " kontrol geçti.");
